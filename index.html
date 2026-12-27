@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>小周的技术日记 · 什么是 Agent</title>
-<meta name="description" content="什么是 Agent？和网页端、App 端的 AI 有什么区别。以 WorkBuddy 国内版为例，搭配知识库。原文照录，项目经验另收一区。" />
+<meta name="description" content="什么是 Agent？和网页端、App 端的 AI 有什么区别。以 WorkBuddy 国内版为例，搭配知识库。原文照录，探索记录另收一区。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -94,7 +94,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 @media(max-width:480px){.brand>span:last-child{display:none}.nav{padding-left:10px}}
 
 /* hero: Three.js ocean dive, GSAP ScrollTrigger scrub */
-.dive-wrap{position:relative;height:320vh}
+.dive-wrap{position:relative;height:240vh}
 .dive-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#7db8dd 0%,#c9e4f0 30%,#14567e 52%,#073d63 78%,#04263f 100%);color:#fff}
 #oceanCanvas{position:absolute;inset:0;z-index:1}
@@ -178,6 +178,64 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
   .dive-wrap{height:auto}
   .dive-stage{position:relative;height:100svh}
   .scroll-hint .chev{animation:none}
+}
+
+
+/* deep -> article transition: god rays fade, prose surfaces from deep blue */
+.deep-transition{position:relative;height:46vh;min-height:300px;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,#04263f 0%,#063354 26%,#0a4a73 48%,
+    color-mix(in srgb,#0a4a73 42%,var(--bg)) 74%,var(--bg) 100%)}
+.deep-transition::before{content:"";position:absolute;inset:-12% -6% 0;
+  background:repeating-linear-gradient(101deg,transparent 0 90px,rgba(160,225,255,.20) 118px,transparent 168px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+  filter:blur(7px)}
+.deep-transition::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(58% 42% at 50% 0%,rgba(120,205,255,.34),transparent 70%),
+             radial-gradient(34% 26% at 22% 12%,rgba(143,240,210,.16),transparent 70%)}
+#original{padding-top:26px;
+  background:linear-gradient(180deg,color-mix(in srgb,#0a4a73 13%,var(--bg)) 0%,var(--bg) 560px)}
+#original .article-layout.reveal{will-change:transform,opacity}
+@keyframes surfaceUp{from{opacity:0;transform:translateY(54px);filter:blur(5px) brightness(.72)}
+  to{opacity:1;transform:none;filter:none}}
+#original .article-layout.reveal.in{animation:surfaceUp 1s cubic-bezier(.2,.8,.2,1) both}
+
+/* toc: depth rail deepens chapter by chapter, last chapter surfaces */
+.toc{--toc-progress:14%;
+  background:linear-gradient(180deg,var(--card) 0%,
+    color-mix(in srgb,#0a4a73 10%,var(--card)) 58%,
+    color-mix(in srgb,#04263f 18%,var(--card)) 100%)}
+.toc h3{display:flex;justify-content:space-between;align-items:baseline}
+.toc h3 .toc-depth{color:var(--cyan);letter-spacing:.04em;font-size:12.5px}
+.toc nav{position:relative;padding-left:14px}
+.toc nav::before{content:"";position:absolute;left:3px;top:10px;bottom:10px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(56,200,240,.25),rgba(4,38,63,.5))}
+.toc nav::after{content:"";position:absolute;left:3px;top:10px;width:2px;border-radius:2px;
+  height:calc(var(--toc-progress) - 10px);max-height:calc(100% - 20px);
+  background:linear-gradient(180deg,#38c8f0,#0a7fb8);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.toc a .depth{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3);flex:none}
+.toc a.active .depth{color:var(--cyan)}
+.prose h2[data-depth]::after,.prose h3[data-depth]::after{content:attr(data-depth);
+  display:block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-weight:400;
+  font-size:12px;letter-spacing:.16em;color:var(--cyan)}
+@media(max-width:900px){.toc nav{padding-left:0}.toc nav::before,.toc nav::after{display:none}}
+
+/* ending: slow surfacing back to sunlit surface */
+.wish{position:relative;overflow:hidden;padding:52px 28px 44px;
+  background:linear-gradient(180deg,#083a63 0%,#14648f 46%,#3d94c4 76%,#9fd4ee 100%);
+  box-shadow:inset 0 1px 0 rgba(210,242,255,.55),0 24px 50px -26px rgba(4,60,110,.65)}
+.wish::before{content:"";position:absolute;inset:-30% -8% 30%;
+  background:repeating-linear-gradient(99deg,transparent 0 64px,rgba(255,244,200,.20) 88px,transparent 128px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 92%);
+          mask-image:linear-gradient(180deg,#000,transparent 92%);filter:blur(6px)}
+.wish::after{content:"";position:absolute;left:0;right:0;top:0;height:44%;
+  background:radial-gradient(52% 100% at 50% 0%,rgba(255,240,190,.5),transparent 72%)}
+.wish p{position:relative;z-index:1;text-shadow:0 2px 16px rgba(2,32,60,.55)}
+.wish .surface-note{position:relative;z-index:1;display:block;margin-bottom:16px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;color:#d8f1ff}
+@media (prefers-reduced-motion:reduce){
+  #original .article-layout.reveal.in{animation:none}
+  .toc nav::after{transition:none}
 }
 
 /* sections */
@@ -292,7 +350,7 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
     </a>
     <div class="nav-links">
       <a href="#original">原文</a>
-      <a href="#projects">项目经验</a>
+      <a href="#projects">探索记录</a>
     </div>
     <div class="nav-acts">
       <button class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色" title="切换深色 / 浅色">
@@ -323,7 +381,7 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
         <p class="hero-sub">平时用的 AI，只能顾问式地去回复你的问题。Agent 能够快速了解你本地的情况，读写你电脑上的文件，能运行程序，能操作软件。</p>
         <div class="hero-ctas">
           <a class="btn btn-primary magnetic" href="#original">从头读原文 <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost magnetic" href="#projects">项目经验区</a>
+          <a class="btn btn-ghost magnetic" href="#projects">探索记录</a>
         </div>
         <p class="hero-note"><span class="mono">$ whoami</span><span class="mono scramble" id="scramble">xiaozhou</span><span>· GitHub @zly251</span></p>
       </div>
@@ -343,6 +401,8 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
     </div>
   </div>
 
+  <div class="deep-transition" aria-hidden="true"></div>
+
   <!-- 原文 -->
   <section id="original">
     <div class="wrap">
@@ -357,35 +417,35 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
 
       <div class="article-layout reveal">
         <aside class="toc" aria-label="原文目录">
-          <h3>目录</h3>
+          <h3>目录 · 深度<span class="toc-depth" id="tocDepth">-18 m</span></h3>
           <nav id="tocNav">
-            <a href="#app-ai"><span class="n">01</span>App 或者网页端 AI</a>
-            <a href="#agent"><span class="n">02</span>Agent</a>
-            <a href="#agent-tools"><span class="n">03</span>Agent 工具</a>
-            <a href="#workbuddy"><span class="n">04</span>以 WorkBuddy 国内版为例</a>
-            <a href="#knowledge"><span class="n">05</span>搭配知识库</a>
-            <a href="#configure"><span class="n">06</span>怎么配置？</a>
-            <a href="#ending"><span class="n">07</span>写在最后</a>
+            <a href="#app-ai" data-depth="-18 m"><span class="n">01</span>App 或者网页端 AI<span class="depth">-18m</span></a>
+            <a href="#agent" data-depth="-26 m"><span class="n">02</span>Agent<span class="depth">-26m</span></a>
+            <a href="#agent-tools" data-depth="-34 m"><span class="n">03</span>Agent 工具<span class="depth">-34m</span></a>
+            <a href="#workbuddy" data-depth="-44 m"><span class="n">04</span>以 WorkBuddy 国内版为例<span class="depth">-44m</span></a>
+            <a href="#knowledge" data-depth="-54 m"><span class="n">05</span>搭配知识库<span class="depth">-54m</span></a>
+            <a href="#configure" data-depth="-64 m"><span class="n">06</span>怎么配置？<span class="depth">-64m</span></a>
+            <a href="#ending" data-depth="上浮 · -6 m"><span class="n">07</span>写在最后<span class="depth">上浮</span></a>
           </nav>
         </aside>
 
         <article class="prose">
           <div class="meta"><span class="cat">AI 入门</span><span class="mono">2026年11月29日</span><span>5分钟阅读</span></div>
 
-          <h2 id="app-ai">App 或者网页端 AI</h2>
+          <h2 id="app-ai" data-depth="-18 M">App 或者网页端 AI</h2>
           <p>各大厂商的 App 或者网页端 AI，比如豆包。</p>
           <p>平时用的 AI，只能顾问式地去回复你的问题。给出的是大范围的案例解决办法，通常不符合你自己的情况，同时需要一定程度的动手能力。</p>
           <p>这里的提示词（即你输入的内容），需要介绍清楚你自己本地的情况，才能提效。否则会浪费时间、算力等资源。</p>
 
-          <h2 id="agent">Agent</h2>
+          <h2 id="agent" data-depth="-26 M">Agent</h2>
           <p>Agent 和网页端或者 App 端区别在于，能够快速了解你本地的情况，读写你电脑上的文件，能运行程序，能操作软件。</p>
           <p>之后在你给出自己想要解决的问题（愿望）后，能够给你精准解决对应的问题。</p>
 
-          <h2 id="agent-tools">Agent 工具</h2>
+          <h2 id="agent-tools" data-depth="-34 M">Agent 工具</h2>
           <p>各家厂商或者独立开发者大佬开发出来的 Agent 工具，各有特色。</p>
           <p>作为用户来说，我们几乎只需要了解怎么去使用即可。</p>
 
-          <h2 id="workbuddy">以 WorkBuddy 国内版为例</h2>
+          <h2 id="workbuddy" data-depth="-44 M">以 WorkBuddy 国内版为例</h2>
           <p>如果嫌自己搜索查询被垃圾广告骚扰太烦，那么可以使用豆包，提示词输入：</p>
           <span class="prompt">给我 WorkBuddy 国内版的下载地址</span>
           <p>之后拿到地址，在电脑上直接点击跳转或者复制到浏览器的搜索框里面输入，之后就能跳转。</p>
@@ -395,11 +455,11 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
           </figure>
           <p>之后提醒一下，下载地址到自己实际需要的位置，这里不是很建议 C 盘，放到其他盘，需要空出一定的存储空间。</p>
 
-          <h2 id="knowledge">搭配知识库</h2>
+          <h2 id="knowledge" data-depth="-54 M">搭配知识库</h2>
           <p>为什么需要知识库？大多数人在使用 Agent 工具时，常常出现每一次新的对话都会出现 AI 失忆的情况，而此时就需要记忆插件和知识库。记忆插件负责记住项目最新进度，知识库则记录项目详细信息。最新进度部分可能会有重复，使用过程中不算很影响，不必担心。要是有其他更优的解决方案，也可以和我说，我很乐意听见看到这里的观众老爷的其他意见。</p>
           <p>知识库的选择，个人使用推荐 Obsidian，企业或者团队使用推荐 RAG。</p>
 
-          <h3 id="configure">怎么配置？</h3>
+          <h3 id="configure" data-depth="-64 M">怎么配置？</h3>
           <p>以 Obsidian 为例，直接将以下提示词发送给你的 Agent：</p>
           <span class="prompt">帮我下载 Obsidian 到 D 盘</span>
           <p>之后就等待下载完成。这里初次使用的话，可以新建一个文件夹，命名随意，能记住就行。</p>
@@ -414,22 +474,22 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
           <span class="prompt">配置大神卡帕西的知识库架构到我本地的知识库</span>
           <p>之后就静待 Agent 完成即可。</p>
 
-          <h2 id="ending">写在最后</h2>
+          <h2 id="ending" data-depth="上浮 · SURFACE">写在最后</h2>
           <p>之后就是到这里，AI 方面的基建就初步完成了，可以去无话不说的和属于您自己的 AI 去聊任何东西，任何您想了解的事情。包括自动化，包括很多很多您事业上的事情。友情提示，要防止泄露私密信息和您的个人隐私。</p>
-          <div class="wish"><p>祝光顾本站的所有观众老爷事业蒸蒸日上，AI 越用越顺手。</p></div>
+          <div class="wish reveal"><span class="surface-note">上浮 · 回到海面</span><p>祝光顾本站的所有观众老爷事业蒸蒸日上，AI 越用越顺手。</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 项目经验区 -->
+  <!-- 探索记录 -->
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-kicker">Projects · 项目经验区</div>
-          <h2>之前那些，都放这儿</h2>
-          <p>本地部署、排障和工具实测的记录先收在这一区，和上面的原文分开。这一区之后怎么整理，还没定，先按时间收着。</p>
+          <div class="sec-kicker">Projects · 探索记录</div>
+          <h2>探索记录</h2>
+          <p>本地部署、排障和工具实测的记录收在这一区，按时间排列。点任意一篇，读全文。</p>
         </div>
         <a class="btn btn-outline btn-sm magnetic" href="https://zly251.github.io/tech/" target="_blank" rel="noopener">旧站实战笔记 <span class="arr" aria-hidden="true">↗</span></a>
       </div>
@@ -439,7 +499,7 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
           <p>共 6 篇 · 点任意一篇去旧站读全文</p>
           <label class="searchbox">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="searchInput" type="search" placeholder="搜这一区…（如 Codex、内存）" aria-label="搜索项目经验" />
+            <input id="searchInput" type="search" placeholder="搜这一区…（如 Codex、内存）" aria-label="搜索探索记录" />
           </label>
         </div>
         <div id="projectList"></div>
@@ -458,7 +518,7 @@ footer{padding:44px 0 40px;margin-top:70px;border-top:1px solid var(--line)}
     <span>© 2026 小周的技术日记</span>
     <div class="foot-links">
       <a href="#original">原文</a>
-      <a href="#projects">项目经验</a>
+      <a href="#projects">探索记录</a>
       <a href="https://github.com/zly251" target="_blank" rel="noopener">GitHub</a>
       <a href="https://zly251.github.io/" target="_blank" rel="noopener">旧站</a>
     </div>
@@ -483,7 +543,7 @@ window.addEventListener("resize", syncAppWidth);
 var $ = function(s,c){return (c||document).querySelector(s)};
 var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
-/* 项目经验区：之前繁杂的实战记录，标题/日期/链接按旧站原文 */
+/* 探索记录：之前的实战记录，标题/日期/链接按旧站原文 */
 var PROJECTS = [
  {date:"2026-11-01", tag:"设备", title:"我的设备：用 16GB 内存和 4GB 显存探索 AI",
   url:"https://zly251.github.io/tech/my-ai-setup"},
@@ -1425,8 +1485,16 @@ var tocLinks = $$("#tocNav a");
 var tocIO = new IntersectionObserver(function(entries){
   entries.forEach(function(en){
     if(!en.isIntersecting) return;
-    tocLinks.forEach(function(a){
-      a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+    tocLinks.forEach(function(a, i){
+      var on = a.getAttribute("href") === "#" + en.target.id;
+      a.classList.toggle("active", on);
+      if(on){
+        var toc = a.closest(".toc");
+        if(toc) toc.style.setProperty("--toc-progress",
+          Math.round((i + 1) / tocLinks.length * 100) + "%");
+        var td = document.getElementById("tocDepth");
+        if(td && a.dataset.depth) td.textContent = a.dataset.depth;
+      }
     });
   });
 },{rootMargin:"-30% 0px -60% 0px"});
