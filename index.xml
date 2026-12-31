@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
     <channel>
-      <title>小周的技术日记</title>
-      <link>https://zly251.github.io</link>
-      <description>Last 10 notes on 小周的技术日记</description>
+      <title>Alex Zhou 的技术日记</title>
+      <link>https://alexzhoudev.github.io</link>
+      <description>Last 10 notes on Alex Zhou 的技术日记</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
     <title>ai</title>
-    <link>https://zly251.github.io/ai/</link>
-    <guid>https://zly251.github.io/ai/</guid>
+    <link>https://alexzhoudev.github.io/ai/</link>
+    <guid>https://alexzhoudev.github.io/ai/</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>goofish</title>
-    <link>https://zly251.github.io/goofish/</link>
-    <guid>https://zly251.github.io/goofish/</guid>
+    <link>https://alexzhoudev.github.io/goofish/</link>
+    <guid>https://alexzhoudev.github.io/goofish/</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>services</title>
-    <link>https://zly251.github.io/services/</link>
-    <guid>https://zly251.github.io/services/</guid>
+    <link>https://alexzhoudev.github.io/services/</link>
+    <guid>https://alexzhoudev.github.io/services/</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>tech</title>
-    <link>https://zly251.github.io/tech/</link>
-    <guid>https://zly251.github.io/tech/</guid>
+    <link>https://alexzhoudev.github.io/tech/</link>
+    <guid>https://alexzhoudev.github.io/tech/</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>ai</title>
-    <link>https://zly251.github.io/tags/ai</link>
-    <guid>https://zly251.github.io/tags/ai</guid>
+    <link>https://alexzhoudev.github.io/tags/ai</link>
+    <guid>https://alexzhoudev.github.io/tags/ai</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>agent</title>
-    <link>https://zly251.github.io/tags/agent</link>
-    <guid>https://zly251.github.io/tags/agent</guid>
+    <link>https://alexzhoudev.github.io/tags/agent</link>
+    <guid>https://alexzhoudev.github.io/tags/agent</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>闲鱼</title>
-    <link>https://zly251.github.io/tags/%E9%97%B2%E9%B1%BC</link>
-    <guid>https://zly251.github.io/tags/%E9%97%B2%E9%B1%BC</guid>
+    <link>https://alexzhoudev.github.io/tags/%E9%97%B2%E9%B1%BC</link>
+    <guid>https://alexzhoudev.github.io/tags/%E9%97%B2%E9%B1%BC</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>电商</title>
-    <link>https://zly251.github.io/tags/%E7%94%B5%E5%95%86</link>
-    <guid>https://zly251.github.io/tags/%E7%94%B5%E5%95%86</guid>
+    <link>https://alexzhoudev.github.io/tags/%E7%94%B5%E5%95%86</link>
+    <guid>https://alexzhoudev.github.io/tags/%E7%94%B5%E5%95%86</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>运营</title>
-    <link>https://zly251.github.io/tags/%E8%BF%90%E8%90%A5</link>
-    <guid>https://zly251.github.io/tags/%E8%BF%90%E8%90%A5</guid>
+    <link>https://alexzhoudev.github.io/tags/%E8%BF%90%E8%90%A5</link>
+    <guid>https://alexzhoudev.github.io/tags/%E8%BF%90%E8%90%A5</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item><item>
     <title>实践</title>
-    <link>https://zly251.github.io/tags/%E5%AE%9E%E8%B7%B5</link>
-    <guid>https://zly251.github.io/tags/%E5%AE%9E%E8%B7%B5</guid>
+    <link>https://alexzhoudev.github.io/tags/%E5%AE%9E%E8%B7%B5</link>
+    <guid>https://alexzhoudev.github.io/tags/%E5%AE%9E%E8%B7%B5</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 29 Nov 2026 15:51:27 GMT</pubDate>
   </item>
